@@ -1,0 +1,2 @@
+# Per-repo overrides for pincer when running against this testbed.
+test_command = "make test"
