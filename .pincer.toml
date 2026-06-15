@@ -1,2 +1,7 @@
 # Per-repo overrides for pincer when running against this testbed.
-test_command = "make test"
+#
+# The Apple VZ Linux base image is a stock Ubuntu with no Python toolchain.
+# We bootstrap pip via apt and then install pytest with --break-system-packages
+# (which is fine in a throwaway VM that gets released seconds after the run).
+# The local Makefile still works for human-driven `make test` from the host.
+test_command = """sudo apt-get update -qq && sudo apt-get install -y -qq python3-pip && python3 -m pip install --quiet --break-system-packages pytest && python3 -m pytest -q"""
