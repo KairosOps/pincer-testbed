@@ -24,8 +24,9 @@ def divide(a: float, b: float) -> float:
 
 
 def mean(values: Iterable[float]) -> float:
-    # Seeded issue #2: empty iterable causes ZeroDivisionError.
     values = list(values)
+    if not values:
+        raise ValueError("mean requires at least one value")
     return sum(values) / len(values)
 
 

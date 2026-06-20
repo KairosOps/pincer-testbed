@@ -29,7 +29,6 @@ def test_divide_by_zero_raises_value_error():
         divide(10, 0)
 
 
-@pytest.mark.xfail(reason="Seeded issue #2: mean() should raise ValueError on empty input")
 def test_mean_of_empty_raises_value_error():
     with pytest.raises(ValueError):
         mean([])
