@@ -23,7 +23,6 @@ def test_multiply():
     assert multiply(0, 100) == 0
 
 
-@pytest.mark.xfail(reason="Seeded issue #1: divide() should raise a specific error on /0")
 def test_divide_by_zero_raises_value_error():
     with pytest.raises(ValueError):
         divide(10, 0)

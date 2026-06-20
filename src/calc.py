@@ -19,7 +19,8 @@ def multiply(a: float, b: float) -> float:
 
 
 def divide(a: float, b: float) -> float:
-    # Seeded issue #1: division by zero raises ZeroDivisionError uncaught.
+    if b == 0:
+        raise ValueError("divide requires a non-zero divisor")
     return a / b
 
 
